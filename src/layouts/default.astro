@@ -19,7 +19,7 @@ const pages = (await getCollection('pages')).filter((p) => p.id !== 'index');
         {(!home || pages.length > 0) && (
             <nav>
                 <a href="/">hiina.space</a>
-                {pages.map((p) => <a href={`/${p.id}/`}>{p.data.title ?? p.id}</a>)}
+                {pages.map((p) => <Fragment>{' '}<a href={`/${p.id}/`}>{p.data.title ?? p.id}</a></Fragment>)}
             </nav>
         )}
         <slot />
