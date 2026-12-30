@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/default.astro';
+import { allPosts, day } from '../../posts';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+---
+
+<Layout title={post.title}>
+    <h1>{post.title}</h1>
+    {post.date && <p>{day(post.date)}</p>}
+    <Content />
+</Layout>

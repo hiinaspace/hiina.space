@@ -1,16 +1,37 @@
 ---
-const { frontmatter } = Astro.props;
+import { getCollection } from 'astro:content';
+const { title, home = false } = Astro.props;
+// The top bar links home, plus any page that exists next to content/index.md.
+const pages = (await getCollection('pages')).filter((p) => p.id !== 'index');
 ---
 
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="alternate" type="application/rss+xml" title="hiina.space" href="/rss.xml" />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
-        <title>{frontmatter.title}</title>
+        <title>{title}</title>
     </head>
     <body>
+        {(!home || pages.length > 0) && (
+            <nav>
+                <a href="/">hiina.space</a>
+                {pages.map((p) => <a href={`/${p.id}/`}>{p.data.title ?? p.id}</a>)}
+            </nav>
+        )}
         <slot />
     </body>
 </html>
+
+<style is:global>
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    pre {
+        overflow-x: auto;
+    }
+</style>
